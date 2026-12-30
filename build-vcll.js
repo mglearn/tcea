@@ -55,7 +55,7 @@ fs.cpSync(SRC, OUT, { recursive: true });
 console.log("Copied vcl/ -> vcll/");
 
 // 2) drop in the auth assets + credentials --------------------
-for (const f of ["lock.js", "login.html", "gen-credential.html"]) {
+for (const f of ["lock.js", "login.html", "gen-credential.html", "craft-preview.css"]) {
   fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, f));
 }
 if (existingCreds !== null) {
@@ -75,7 +75,7 @@ for (const f of DROP_FILES) {
 
 // 3) obfuscate libvibes-data.js -------------------------------
 const dataPath = path.join(OUT, "libvibes-data.js");
-if (fs.existsSync(dataPath)) {
+if (fs.existsSync(dataPath) && fs.readFileSync(dataPath, "utf8").includes("LV_PROMPTS")) {
   const sandbox = { window: {} };
   vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), sandbox);
   const w = sandbox.window;
@@ -127,6 +127,14 @@ function injectGuard(file) {
   const base = relBase(file);
   const tag = '\n<script>window.__VCLL_BASE="' + base + '";</script>' +
               '\n<script src="' + base + 'lock.js"></script>';
+  // A migrated resource must wait for the existing sign-in check.
+  const target = html.match(/<link rel="canonical" href="(https:\/\/mguhlin\.github\.io\/craft\/[a-z0-9#./-]*)">/i);
+  if (target) {
+    html = html.replace(/<link rel="canonical"[^>]*><meta http-equiv="refresh"[^>]*>/, tag)
+      .replace(/<main>[\s\S]*?<\/main>/, '<main><h1>Nepantla Innovation</h1><p>Opening the CRAFT workshop for invited reviewers…</p><script>if(window.VCLL && window.VCLL.authed())location.replace(' + JSON.stringify(target[1]) + ');</script></main>');
+    fs.writeFileSync(file, html);
+    return true;
+  }
   if (/<head[^>]*>/i.test(html)) {
     html = html.replace(/<head[^>]*>/i, (m) => m + tag);
   } else if (/<html[^>]*>/i.test(html)) {
@@ -167,7 +175,7 @@ function walk(dir) {
     if (!e.isFile() || !e.name.toLowerCase().endsWith(".html")) continue;
     totals.prompts += encodePromptBodies(p);   // obfuscate inline prompts first
     totals.gated += injectGuard(p) ? 1 : 0;     // then inject the gate
-    if (e.name === "app.html") totals.backlinks += injectBackLink(p) ? 1 : 0;
+    if (e.name === "app.html" && !fs.readFileSync(p,"utf8").includes("https://mguhlin.github.io/craft/")) totals.backlinks += injectBackLink(p) ? 1 : 0;
   }
 }
 walk(OUT);

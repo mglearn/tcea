@@ -111,8 +111,8 @@
     "name": "ShareSpace Demo Solution"
   },
   {
-    "href": "vcl/libvibes-all-tools.zip",
-    "name": "LibVibes — all 19 built tools"
+    "href": "https://mguhlin.github.io/craft/downloads/craft-library-tools.zip",
+    "name": "CRAFT · 19 library tools and prompts"
   },
   {
     "href": "oreos/Oreo_Personality_Test.zip",
@@ -124,11 +124,11 @@
   {
     "category": "featured",
     "featured": true,
-    "external": false,
-    "href": "vibes/index.html",
+    "external": true,
+    "href": "https://mguhlin.github.io/craft/studio/",
     "tag": "Interactive Project Coach",
-    "title": "VIBES Studio",
-    "desc": "Plan a classroom tool through Vision, Instruct, Build, Evaluate, and Ship. Create chatbot prompts, review testing checks, and download a project plan or editable draft. Runs in your browser with no sign-in."
+    "title": "CRAFT Studio",
+    "desc": "Clarify, Resource, Assemble, Fortify, and Transfer. Draft a project brief, review a tool, and export your project plan."
   },
   {
     "category": "featured",
@@ -160,11 +160,11 @@
   {
     "category": "featured",
     "featured": true,
-    "external": false,
-    "href": "vcl/index.html",
+    "external": true,
+    "href": "https://mguhlin.github.io/craft/",
     "tag": "Companion Site",
-    "title": "Vibe-Coding for Librarians",
-    "desc": "A companion website with librarian-focused tools, use cases, prompts, and downloadable vibe-coding resources."
+    "title": "Vibe Your Way to Free",
+    "desc": "A Nepantla Innovation workshop for librarians with CRAFT, speaker notes, and 19 working examples."
   },
   {
     "category": "featured",
@@ -295,11 +295,11 @@
   {
     "category": "ai",
     "featured": false,
-    "external": false,
-    "href": "vcl/libvibes.html",
+    "external": true,
+    "href": "https://mguhlin.github.io/craft/#tools",
     "tag": "Prompt Library",
-    "title": "LibVibes Prompt Library",
-    "desc": "Nineteen library-focused vibe-coding starter prompts, each with a VIBES game plan and its own linkable page, all nineteen built and playable."
+    "title": "CRAFT library prompts",
+    "desc": "Explore 19 school library tools, each with a copyable prompt and a five-step CRAFT plan."
   },
   {
     "category": "instruction",
@@ -745,11 +745,11 @@
   {
     "category": "activities",
     "featured": false,
-    "external": false,
-    "href": "vcl/index.html",
+    "external": true,
+    "href": "https://mguhlin.github.io/craft/",
     "tag": "Companion Site",
-    "title": "Vibe-Coding for Librarians",
-    "desc": "Library-specific vibe-coding companion site with reusable tools, prompts, and program ideas."
+    "title": "Vibe Your Way to Free",
+    "desc": "A Nepantla Innovation workshop for librarians with CRAFT, speaker notes, and 19 working examples."
   },
   {
     "category": "activities",
@@ -757,8 +757,8 @@
     "external": false,
     "href": "vcll/index.html",
     "tag": "Session Site",
-    "title": "Vibe Coding Projects for Librarians",
-    "desc": "The session companion site with library use cases, starter prompts, and downloadable tools for vibe-coding free alternatives to Padlet, Slido, and FigJam."
+    "title": "CRAFT workshop preview",
+    "desc": "Invited reviewers can sign in to the school library workshop preview."
   },
   {
     "category": "activities",

@@ -15,3 +15,9 @@
 # Paths are relative to the repository root. No absolute paths, no "..".
 
 pspoll/internal
+
+# Retired workshop submission templates and sample resources
+vcl/libvibes-submit
+vcll/libvibes-submit
+vcl/libvibes/community
+vcll/libvibes/community
